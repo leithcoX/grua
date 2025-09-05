@@ -129,16 +129,6 @@ export class SceneManager {
 	}
 
 	construirVehiculo() {
-		this.cabina;
-		this.brazo;
-		this.antebrazo;
-		this.pala;
-		this.chasis;
-		this.eje;
-		this.llanta;
-		this.cubierta;
-		this.tuerca;
-
 		// **************************************************************
 		// Ejercicio: ensamblar la excavadora
 		// **************************************************************
@@ -172,11 +162,77 @@ export class SceneManager {
 
 		// para clonarlos hacer: let tuerca=this.tuerca.clone(); 
 
-		// completar a partir de aca ...
+		// RUEDA
+		const rueda = new THREE.Group();
+		// const llanta = this.llanta.clone();
+		// const cubierta = this.cubierta.clone();
+		this.llanta.position.set(0, 0, 0)
+		this.cubierta.position.set(0, 0, 0)
+		this.tuerca.position.set(7, 0, 4)
+		for (let i = 1; i < 8; i++) {
+			const tuerca = this.tuerca.clone();
+			tuerca.position.set(7 * Math.cos(2 * Math.PI / 8 * i), 7 * Math.sin(2 * Math.PI / 8 * i), 4)
+			rueda.add(tuerca)
+		}
+		rueda.add(this.tuerca)
+		rueda.add(this.llanta)
+		rueda.add(this.cubierta)
+		// this.scene.add(rueda)
 
-		// ... hasta aca
+		// EJE
+		const tren = new THREE.Group()
+		// const eje = this.eje.clone()
+		this.eje.position.set(0, 0, 0)
+		const rueda1 = rueda.clone()
+		rueda.translateZ(27)
+		rueda1.rotateY(Math.PI)
+		rueda1.translateZ(27)
+		this.eje.add(rueda1)
+		this.eje.add(rueda)
+		tren.add(this.eje)
+		// this.scene.add(tren)
 
-		//this._solve();
+		// PARTE INFERIOR
+		// const vehiculo = new THREE.Group()
+		// const chasis = this.chasis.clone()
+		this.chasis.position.set(0, -5, 0)
+		const eje1 = this.eje.clone()
+		this.eje.translateX(-20)
+		eje1.translateX(20)
+		this.vehiculo.add(eje1)
+		this.vehiculo.add(this.eje)
+		this.vehiculo.add(this.chasis)
+
+		// PARTE SUPERIOR
+		// const cabina = this.cabina.clone()
+		this.cabina.position.set(0, 25, 0)
+		this.vehiculo.add(this.cabina)
+
+		// const brazo = this.brazo.clone()
+		this.cabina.add(this.brazo)
+		this.brazo.position.set(20, 20, -10)
+
+		// const antebrazo = this.antebrazo.clone()
+		this.brazo.add(this.antebrazo)
+		this.antebrazo.position.set(-102, 0, 0)
+
+		// const pala = this.pala.clone()
+		this.antebrazo.add(this.pala)
+		this.pala.position.set(-60, 0, 0)
+
+		// this.scene.add(thisvehiculo)
+
+
+		// SET PARTS INVISIBLE
+		// this.cabina.visible = false;
+		// this.brazo.visible = false;
+		// this.antebrazo.visible = false;
+		// this.pala.visible = false;
+		// this.chasis.visible = false;
+		// this.eje.visible = false;
+		// this.llanta.visible = false;
+		// this.cubierta.visible = false;
+		// this.tuerca.visible = false;
 	}
 
 	_solve() {
